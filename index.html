@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Algebra 1 Academy</title>
+  <meta name="description" content="Interactive Algebra 1 lessons, practice quizzes, cloud progress sync, and an AI Tutor with photo math analysis." />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Algebra 1" />
+  <link rel="manifest" href="./manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 16px); }
+    .math-eq {
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.22s ease-out forwards; }
+    @keyframes pulseDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .typing-dot:nth-child(1) { animation: pulseDot 1.2s infinite ease-in-out 0s; }
+    .typing-dot:nth-child(2) { animation: pulseDot 1.2s infinite ease-in-out 0.15s; }
+    .typing-dot:nth-child(3) { animation: pulseDot 1.2s infinite ease-in-out 0.3s; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500/30 transition-colors duration-200">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-950/85 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800/80">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0 font-extrabold text-white text-lg">
+          x
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">Algebra 1 Academy</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Interactive Math, Quiz &amp; AI Tutor</p>
+        </div>
+      </div>
+
+      <!-- Theme + Auth Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="theme-toggle-btn" title="Toggle Dark/Light Mode" aria-label="Toggle theme" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-sm hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <span id="role-badge" class="hidden text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full border items-center gap-1 whitespace-nowrap"></span>
+        <button id="auth-btn" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition text-xs sm:text-sm font-semibold text-white shadow-md shadow-indigo-600/25 flex items-center gap-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"/>
+          </svg>
+          <span>Sign In</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-4 pb-24 safe-bottom">
+
+    <!-- Cloud Sync Status Banner -->
+    <div id="sync-banner" class="mb-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs shadow-sm dark:shadow-none">
+      <div class="flex items-center gap-2 text-slate-600 dark:text-slate-300 min-w-0">
+        <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+        <span id="sync-text" class="truncate">Guest mode — progress saved locally. Sign in to sync.</span>
+      </div>
+      <span id="user-email-pill" class="hidden sm:inline text-slate-500 dark:text-slate-400 font-mono text-[11px] truncate max-w-[180px]"></span>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav id="main-nav" class="grid grid-cols-4 sm:grid-cols-5 gap-1 bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 mb-5 shadow-sm dark:shadow-none">
+      <button data-tab="dashboard" class="nav-tab py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+        <span>🏠</span><span>Home</span>
+      </button>
+      <button data-tab="lessons" class="nav-tab py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-slate-500 dark:text-slate-400">
+        <span>📚</span><span>Lessons</span>
+      </button>
+      <button data-tab="quiz" class="nav-tab py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-slate-500 dark:text-slate-400">
+        <span>⚡</span><span>Quiz</span>
+      </button>
+      <button data-tab="tutor" class="nav-tab py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-slate-500 dark:text-slate-400">
+        <span>🤖</span><span>AI Tutor</span>
+      </button>
+      <button data-tab="admin" data-requires-role="OWNER,ADMIN" hidden class="nav-tab col-span-4 sm:col-span-1 py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition flex items-center justify-center gap-1 text-slate-500 dark:text-slate-400 border-t sm:border-t-0 border-slate-200 dark:border-slate-800 mt-1 sm:mt-0 pt-2.5 sm:pt-2">
+        <span>🛡️</span><span>Admin Panel</span>
+      </button>
+    </nav>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="view-dashboard" class="tab-view animate-fade-in space-y-5">
+      <div class="rounded-3xl bg-gradient-to-br from-indigo-600/15 via-white to-purple-600/15 dark:from-indigo-600/20 dark:via-slate-900 dark:to-purple-600/20 border border-indigo-500/30 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-300 mb-1">Algebra 1 Mastery</p>
+            <h2 id="welcome-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Welcome back!</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Master equations, slope, systems, and quadratics with your AI Tutor.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 shrink-0">
+            <button onclick="switchTab('tutor')" class="px-4 py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-500 active:scale-95 transition font-semibold text-xs sm:text-sm text-white shadow-lg shadow-purple-600/25">
+              Ask AI Tutor 🤖
+            </button>
+            <button onclick="switchTab('quiz')" class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition font-semibold text-xs sm:text-sm text-white shadow-lg shadow-indigo-600/25">
+              Practice Quiz →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-500 dark:text-amber-400" id="stat-xp">0</div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1">Total XP</div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-500 dark:text-emerald-400" id="stat-streak">1🔥</div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1">Day Streak</div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-indigo-500 dark:text-indigo-400" id="stat-completed">0/4</div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1">Lessons Done</div>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4">
+        <div class="flex items-center justify-between text-xs mb-2">
+          <span class="font-semibold text-slate-700 dark:text-slate-200">Course Progress</span>
+          <span id="progress-pct" class="font-bold text-indigo-600 dark:text-indigo-400">0%</span>
+        </div>
+        <div class="w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Core Units -->
+      <div>
+        <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-3">Core Units</h3>
+        <div id="dashboard-units" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LESSONS -->
+    <section id="view-lessons" class="tab-view hidden animate-fade-in space-y-4">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">Interactive Lessons</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Read the step-by-step breakdown and mark each unit complete (+50 XP).</p>
+      </div>
+      <div id="lessons-list" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW 3: PRACTICE QUIZ ENGINE -->
+    <section id="view-quiz" class="tab-view hidden animate-fade-in space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Practice Quiz</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Instant feedback • Earn +20 XP per right answer</p>
+        </div>
+        <select id="quiz-topic-filter" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">All Topics (Mixed)</option>
+          <option value="linear">Linear Equations</option>
+          <option value="slope">Slope-Intercept Form</option>
+          <option value="systems">Systems of Equations</option>
+          <option value="quadratics">Quadratics</option>
+        </select>
+      </div>
+
+      <div id="quiz-card" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm dark:shadow-xl space-y-5">
+        <div class="flex items-center justify-between text-xs">
+          <span id="quiz-topic-badge" class="px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-semibold border border-indigo-500/30">Topic</span>
+          <span id="quiz-counter" class="text-slate-500 dark:text-slate-400 font-medium">Question 1</span>
+        </div>
+
+        <div>
+          <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">Loading question...</h3>
+          <div id="quiz-equation" class="mt-3 p-4 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-300 math-eq tracking-wide"></div>
+        </div>
+
+        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <div id="quiz-feedback" class="hidden rounded-2xl p-4 text-sm border"></div>
+
+        <div class="flex items-center justify-between pt-2">
+          <div class="text-xs text-slate-500 dark:text-slate-400">
+            Session Score: <span id="quiz-score" class="font-bold text-slate-900 dark:text-white">0</span> / <span id="quiz-attempts">0</span>
+          </div>
+          <button id="quiz-next-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition text-sm font-semibold text-white">
+            Next Question →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: AI TUTOR (REAL BACKEND + VISION IMAGE ANALYSIS) -->
+    <section id="view-tutor" class="tab-view hidden animate-fade-in">
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl overflow-hidden flex flex-col" style="height: calc(100dvh - 235px); min-height: 460px; max-height: 760px;">
+        <!-- Chat Header -->
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-950/60">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-lg shrink-0 shadow">
+              🤖
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white truncate">Algebra 1 AI Tutor</h2>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Text &amp; photo math solver • Step-by-step coach</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="ai-new-chat-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-[11px] font-semibold text-slate-800 dark:text-slate-200 transition">
+              + New
+            </button>
+            <button id="ai-clear-chat-btn" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-[11px] font-semibold text-rose-600 dark:text-rose-300 border border-rose-500/20 transition">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="ai-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50 dark:bg-slate-950/30"></div>
+
+        <!-- Quick Prompts -->
+        <div id="ai-quick-prompts" class="px-3 py-2 border-t border-slate-200 dark:border-slate-800 flex gap-1.5 overflow-x-auto bg-white dark:bg-slate-900">
+          <button type="button" class="ai-prompt-chip shrink-0 px-3 py-1.5 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[11px] font-semibold border border-indigo-500/20 transition">
+            Solve 3x - 5 = 16 step by step
+          </button>
+          <button type="button" class="ai-prompt-chip shrink-0 px-3 py-1.5 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[11px] font-semibold border border-indigo-500/20 transition">
+            Explain slope-intercept form
+          </button>
+          <button type="button" class="ai-prompt-chip shrink-0 px-3 py-1.5 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[11px] font-semibold border border-indigo-500/20 transition">
+            How do I factor x² - 5x + 6?
+          </button>
+        </div>
+
+        <!-- Image Preview Bar -->
+        <div id="ai-image-preview-bar" class="hidden px-3 pt-2.5 pb-1 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          <div class="inline-flex items-center gap-2 p-1.5 pr-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <img id="ai-image-preview" src="" alt="Selected math problem" class="w-12 h-12 rounded-lg object-cover" />
+            <div class="text-[11px] text-slate-600 dark:text-slate-300">
+              <div class="font-semibold">Photo ready</div>
+              <div id="ai-image-name" class="text-slate-400 max-w-[140px] truncate">image.jpg</div>
+            </div>
+            <button id="ai-remove-image-btn" type="button" class="w-6 h-6 rounded-full bg-rose-500/20 text-rose-500 hover:bg-rose-500 hover:text-white flex items-center justify-center text-xs font-bold transition" aria-label="Remove image">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Input Bar -->
+        <form id="ai-chat-form" class="p-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-end gap-2">
+          <!-- Hidden file inputs for Camera and Gallery -->
+          <input id="ai-gallery-input" type="file" accept="image/*" class="hidden" />
+          <input id="ai-camera-input" type="file" accept="image/*" capture="environment" class="hidden" />
+
+          <button id="ai-gallery-btn" type="button" title="Upload photo from gallery" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-lg shrink-0 transition">
+            🖼️
+          </button>
+          <button id="ai-camera-btn" type="button" title="Take photo with camera" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-lg shrink-0 transition">
+            📷
+          </button>
+          <textarea id="ai-input" rows="1" placeholder="Ask an Algebra 1 question or upload a photo..." class="flex-1 resize-none max-h-28 bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <button id="ai-send-btn" type="submit" class="w-10 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white flex items-center justify-center shrink-0 transition font-bold shadow-md shadow-indigo-600/25">
+            ↑
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 5: ADMIN / OWNER PANEL (CLOUD FIRESTORE SYNCED) -->
+    <section id="view-admin" data-requires-role="OWNER,ADMIN" hidden class="tab-view hidden animate-fade-in space-y-5">
+      <div class="rounded-3xl bg-gradient-to-br from-amber-500/15 via-white to-indigo-500/15 dark:via-slate-900 border border-amber-500/30 p-5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>👑</span> Admin &amp; Owner Control Panel
+            </h2>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Real-time Firestore sync across Safari, Desktop, and iPhone PWA.</p>
+          </div>
+          <button id="refresh-users-btn" class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold text-white border border-slate-700 transition">
+            ↻ Refresh Cloud
+          </button>
+        </div>
+      </div>
+
+      <!-- Invite / Assign Role Card (OWNER Only) -->
+      <div data-requires-role="OWNER" hidden class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Invite Administrator (Owner Only)</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Saved permanently in Firestore (<code class="font-mono text-indigo-500 dark:text-indigo-300">adminInvites</code>). When they sign in with Google, they automatically receive <strong>ADMIN</strong> access on every device.</p>
+        <form id="invite-admin-form" class="flex flex-col sm:flex-row gap-2">
+          <input id="invite-email-input" type="email" required placeholder="teacher@gmail.com" class="flex-1 bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button id="invite-submit-btn" type="submit" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition">
+            + Send ADMIN Invite
+          </button>
+        </form>
+      </div>
+
+      <!-- Persistent Cloud Users & Invitations -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Registered Users (Firestore)</h3>
+          <span id="admin-user-count" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">0 users</span>
+        </div>
+        <div id="admin-users-list" class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+          <div class="p-4 text-xs text-slate-500 dark:text-slate-400 text-center">Loading users from Firestore...</div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Admin Invitations (Firestore)</h3>
+          <span id="admin-invite-count" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">0 invites</span>
+        </div>
+        <div id="admin-invites-list" class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+          <div class="p-4 text-xs text-slate-500 dark:text-slate-400 text-center">Loading invitations from Firestore...</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Firebase + App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      collection,
+      getDocs,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBFKuWxwLjpHY6paWVbvmcWJFeuPVW4i5c",
+      authDomain: "math-help-90b05.firebaseapp.com",
+      projectId: "math-help-90b05",
+      storageBucket: "math-help-90b05.firebasestorage.app",
+      messagingSenderId: "14254671526",
+      appId: "1:14254671526:web:3c12ac71f146e38e895667",
+      measurementId: "G-KF9J6V3DT6"
+    };
+
+    const OWNER_EMAIL = "lmarvens247@gmail.com";
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+
+    const LESSONS = [
+      {
+        id: "linear",
+        title: "Linear Equations",
+        emoji: "📏",
+        level: "Unit 1",
+        summary: "Solve one-step and multi-step equations by isolating the variable x.",
+        formula: "ax + b = c  ⇒  x = (c − b) / a",
+        steps: [
+          "Simplify both sides (distribute and combine like terms).",
+          "Use inverse operations: undo addition/subtraction first.",
+          "Undo multiplication/division last to isolate x.",
+          "Plug your answer back in to verify both sides match."
+        ],
+        example: "Solve 3x + 5 = 20  →  3x = 15  →  x = 5"
+      },
+      {
+        id: "slope",
+        title: "Slope-Intercept Form",
+        emoji: "📈",
+        level: "Unit 2",
+        summary: "Understand lines using slope (rate of change) and y-intercept.",
+        formula: "y = mx + b",
+        steps: [
+          "m is the slope (rise over run): (y₂ − y₁) / (x₂ − x₁).",
+          "b is the y-intercept: the point (0, b) where the line crosses the y-axis.",
+          "Positive slope rises left-to-right; negative slope falls.",
+          "To graph: plot (0, b) first, then move rise/run."
+        ],
+        example: "For y = 2x − 3: slope m = 2, y-intercept = (0, −3)"
+      },
+      {
+        id: "systems",
+        title: "Systems of Equations",
+        emoji: "🔀",
+        level: "Unit 3",
+        summary: "Find the (x, y) intersection point where two linear equations meet.",
+        formula: "y = m₁x + b₁  &  y = m₂x + b₂",
+        steps: [
+          "Substitution: isolate one variable and plug it into the other equation.",
+          "Elimination: add or subtract equations to cancel out one variable.",
+          "Solve for the remaining variable, then plug back in to find the second.",
+          "Check your (x, y) pair in both original equations."
+        ],
+        example: "x + y = 6 and x − y = 2  →  2x = 8  →  (4, 2)"
+      },
+      {
+        id: "quadratics",
+        title: "Quadratics",
+        emoji: "🎯",
+        level: "Unit 4",
+        summary: "Factor quadratics and apply the quadratic formula to find roots.",
+        formula: "x = (−b ± √(b² − 4ac)) / 2a",
+        steps: [
+          "Standard form is ax² + bx + c = 0.",
+          "Try factoring into (x + p)(x + q) = 0 where p + q = b and p·q = c.",
+          "Set each factor equal to zero to get your x-intercepts (roots).",
+          "Use the quadratic formula when factoring isn't clean."
+        ],
+        example: "x² − 5x + 6 = 0  →  (x − 2)(x − 3) = 0  →  x = 2, 3"
+      }
+    ];
+
+    const QUIZ_BANK = [
+      { topic: "linear", label: "Linear Equations", q: "Solve for x:", eq: "2x + 7 = 15", options: ["x = 4", "x = 8", "x = 11", "x = 3"], answer: 0, explain: "Subtract 7 from both sides (2x = 8), then divide by 2 (x = 4)." },
+      { topic: "linear", label: "Linear Equations", q: "Solve for x:", eq: "5x − 3 = 2x + 9", options: ["x = 2", "x = 4", "x = 6", "x = 3"], answer: 1, explain: "Subtract 2x (3x − 3 = 9), add 3 (3x = 12), divide by 3 (x = 4)." },
+      { topic: "linear", label: "Linear Equations", q: "Solve for x:", eq: "−3(x − 2) = 12", options: ["x = −2", "x = 2", "x = −6", "x = 6"], answer: 0, explain: "Divide both sides by −3 (x − 2 = −4), then add 2 (x = −2)." },
+      { topic: "slope", label: "Slope-Intercept Form", q: "What is the slope (m) of this line?", eq: "y = −4x + 9", options: ["9", "4", "−4", "−9"], answer: 2, explain: "In y = mx + b, m is the coefficient of x, so m = −4." },
+      { topic: "slope", label: "Slope-Intercept Form", q: "Find the slope between (1, 2) and (3, 8):", eq: "m = (y₂ − y₁) / (x₂ − x₁)", options: ["2", "3", "4", "6"], answer: 1, explain: "(8 − 2) / (3 − 1) = 6 / 2 = 3." },
+      { topic: "slope", label: "Slope-Intercept Form", q: "What is the y-intercept of:", eq: "y = (1/2)x − 5", options: ["(0, 5)", "(0, −5)", "(1/2, 0)", "(−5, 0)"], answer: 1, explain: "The y-intercept is (0, b), which is (0, −5)." },
+      { topic: "systems", label: "Systems of Equations", q: "Solve the system for (x, y):", eq: "x + y = 10   |   x − y = 4", options: ["(7, 3)", "(6, 4)", "(8, 2)", "(5, 5)"], answer: 0, explain: "Add both equations: 2x = 14 → x = 7. Plug back in: 7 + y = 10 → y = 3." },
+      { topic: "systems", label: "Systems of Equations", q: "Solve using substitution:", eq: "y = 2x   |   x + y = 9", options: ["(2, 4)", "(3, 6)", "(4, 5)", "(1, 8)"], answer: 1, explain: "Plug y = 2x into x + y = 9: 3x = 9 → x = 3, y = 6." },
+      { topic: "quadratics", label: "Quadratics", q: "Find the roots of:", eq: "x² − 7x + 12 = 0", options: ["x = 3, 4", "x = −3, −4", "x = 2, 6", "x = 1, 12"], answer: 0, explain: "Factor into (x − 3)(x − 4) = 0, giving x = 3 and x = 4." },
+      { topic: "quadratics", label: "Quadratics", q: "Factor completely:", eq: "x² − 9", options: ["(x − 3)²", "(x + 3)(x − 3)", "(x + 9)(x − 1)", "(x − 9)²"], answer: 1, explain: "Difference of squares: a² − b² = (a + b)(a − b)." }
+    ];
+
+    const LOCAL_KEY = "algebra1_academy_state_v2";
+    const THEME_KEY = "algebra1_theme";
+    let state = {
+      xp: 0,
+      streak: 1,
+      lastStudyDate: new Date().toISOString().slice(0, 10),
+      completedLessons: [],
+      quizScore: 0,
+      quizAttempts: 0
+    };
+
+    let currentUser = null;
+    let currentRole = "STUDENT";
+    let unsubscribeUsers = null;
+    let unsubscribeInvites = null;
+    let quizIndex = 0;
+    let currentQuizPool = [...QUIZ_BANK];
+    let quizAnswered = false;
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY) || "dark";
+      document.documentElement.classList.toggle("dark", saved === "dark");
+      document.getElementById("theme-icon").textContent = saved === "dark" ? "🌙" : "☀️";
+    }
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+      document.getElementById("theme-icon").textContent = isDark ? "🌙" : "☀️";
+    });
+    initTheme();
+
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const colors = {
+        info: "bg-slate-900 border-slate-700 text-slate-100",
+        success: "bg-emerald-950/95 border-emerald-500/40 text-emerald-200",
+        error: "bg-rose-950/95 border-rose-500/40 text-rose-200",
+        warn: "bg-amber-950/95 border-amber-500/40 text-amber-200"
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium animate-fade-in ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) { console.warn("Local load error", e); }
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+      } catch (e) { console.warn("Local save error", e); }
+    }
+
+    function setSyncStatus(mode, text) {
+      const dot = document.getElementById("sync-dot");
+      const label = document.getElementById("sync-text");
+      label.textContent = text;
+      dot.className = "w-2 h-2 rounded-full shrink-0 " + (
+        mode === "synced" ? "bg-emerald-400" :
+        mode === "saving" ? "bg-indigo-400 animate-pulse" :
+        "bg-amber-400"
+      );
+    }
+
+    async function saveProgress() {
+      saveLocalState();
+      updateDashboardUI();
+      if (!currentUser) return;
+      try {
+        setSyncStatus("saving", "Saving to cloud...");
+        await setDoc(
+          doc(db, "users", currentUser.uid, "progress", "state"),
+          { payload: state, updatedAt: serverTimestamp(), email: currentUser.email },
+          { merge: true }
+        );
+        setSyncStatus("synced", "Synced to Cloud Firestore");
+      } catch (err) {
+        console.warn("Firestore save error:", err);
+        setSyncStatus("warn", "Saved locally (check Firestore rules)");
+      }
+    }
+
+    async function loadCloudProgress(uid) {
+      try {
+        const snap = await getDoc(doc(db, "users", uid, "progress", "state"));
+        if (snap.exists() && snap.data().payload) {
+          state = { ...state, ...snap.data().payload };
+          saveLocalState();
+          updateDashboardUI();
+          renderLessons();
+          setSyncStatus("synced", "Synced to Cloud Firestore");
+        } else {
+          await saveProgress();
+        }
+      } catch (err) {
+        console.warn("Firestore read error:", err);
+        setSyncStatus("warn", "Cloud read blocked — using local progress");
+      }
+    }
+
+    function inviteDocId(email) {
+      return encodeURIComponent(email.trim().toLowerCase());
+    }
+
+    async function syncUserProfileAndRole(user) {
+      const email = (user.email || "").trim().toLowerCase();
+      const userRef = doc(db, "users", user.uid);
+      const userSnap = await getDoc(userRef);
+
+      let resolvedRole = "STUDENT";
+      if (email === OWNER_EMAIL.toLowerCase()) {
+        resolvedRole = "OWNER";
+      } else {
+        try {
+          const token = await user.getIdTokenResult(true);
+          if (token.claims && (token.claims.role === "ADMIN" || token.claims.role === "OWNER")) {
+            resolvedRole = token.claims.role;
+          }
+        } catch (e) { console.warn("Claim check skipped:", e); }
+
+        if (resolvedRole === "STUDENT" && userSnap.exists() && userSnap.data().role === "ADMIN") {
+          resolvedRole = "ADMIN";
+        }
+
+        if (resolvedRole === "STUDENT") {
+          try {
+            const invRef = doc(db, "adminInvites", inviteDocId(email));
+            const invSnap = await getDoc(invRef);
+            if (invSnap.exists() && invSnap.data().role === "ADMIN") {
+              resolvedRole = "ADMIN";
+              if (invSnap.data().status === "PENDING") {
+                await updateDoc(invRef, {
+                  status: "ACCEPTED",
+                  acceptedAt: serverTimestamp(),
+                  acceptedByUid: user.uid
+                });
+              }
+            }
+          } catch (invErr) {
+            console.warn("Invite check error:", invErr);
+          }
+        }
+      }
+
+      try {
+        await setDoc(userRef, {
+          uid: user.uid,
+          email,
+          displayName: user.displayName || "",
+          photoURL: user.photoURL || "",
+          role: resolvedRole,
+          status: "active",
+          lastSeenAt: serverTimestamp(),
+          ...(userSnap.exists() ? {} : { createdAt: serverTimestamp() })
+        }, { merge: true });
+      } catch (e) {
+        console.warn("User profile upsert error:", e);
+      }
+
+      return resolvedRole;
+    }
+
+    function applyRoleUI(role, user) {
+      currentRole = role;
+      const badge = document.getElementById("role-badge");
+      const emailPill = document.getElementById("user-email-pill");
+      const welcome = document.getElementById("welcome-heading");
+
+      if (!user) {
+        badge.classList.add("hidden");
+        badge.classList.remove("inline-flex");
+        emailPill.classList.add("hidden");
+        welcome.textContent = "Welcome back!";
+      } else {
+        const name = user.displayName ? user.displayName.split(" ")[0] : "Scholar";
+        welcome.textContent = `Welcome back, ${name}!`;
+        emailPill.textContent = user.email;
+        emailPill.classList.remove("hidden");
+
+        badge.classList.remove("hidden");
+        badge.classList.add("inline-flex");
+        if (role === "OWNER") {
+          badge.innerHTML = "👑 OWNER";
+          badge.className = "inline-flex text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full border items-center gap-1 whitespace-nowrap bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/40";
+        } else if (role === "ADMIN") {
+          badge.innerHTML = "🛡️ ADMIN";
+          badge.className = "inline-flex text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full border items-center gap-1 whitespace-nowrap bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border-indigo-500/40";
+        } else {
+          badge.innerHTML = "🎓 STUDENT";
+          badge.className = "inline-flex text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full border items-center gap-1 whitespace-nowrap bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-500/40";
+        }
+      }
+
+      document.querySelectorAll("[data-requires-role]").forEach((el) => {
+        const allowed = el.dataset.requiresRole.split(",").map(s => s.trim());
+        el.hidden = !user || !allowed.includes(role);
+      });
+    }
+
+    const authBtn = document.getElementById("auth-btn");
+
+    async function handleAuthClick() {
+      if (currentUser) {
+        try {
+          if (unsubscribeUsers) { unsubscribeUsers(); unsubscribeUsers = null; }
+          if (unsubscribeInvites) { unsubscribeInvites(); unsubscribeInvites = null; }
+          await signOut(auth);
+          showToast("Signed out successfully.", "info");
+        } catch (err) {
+          showToast("Sign out failed: " + err.message, "error");
+        }
+        return;
+      }
+
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        console.warn("Popup failed, attempting redirect:", err.code);
+        if (["auth/popup-blocked", "auth/cancelled-popup-request", "auth/operation-not-supported-in-this-environment"].includes(err.code)) {
+          try {
+            showToast("Redirecting to Google Sign-In...", "info");
+            await signInWithRedirect(auth, provider);
+          } catch (redirErr) {
+            showToast("Sign-in error: " + redirErr.message, "error");
+          }
+        } else {
+          showToast("Sign-in error: " + err.message, "error");
+        }
+      }
+    }
+
+    authBtn.addEventListener("click", handleAuthClick);
+    getRedirectResult(auth).catch((e) => console.warn("Redirect result:", e));
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user) {
+        authBtn.innerHTML = `<span>Sign Out</span>`;
+        authBtn.className = "px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 active:scale-95 transition text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-200 border border-slate-300 dark:border-slate-700";
+        setSyncStatus("saving", "Syncing account & role...");
+        const role = await syncUserProfileAndRole(user);
+        applyRoleUI(role, user);
+        await loadCloudProgress(user.uid);
+        if (role === "OWNER" || role === "ADMIN") {
+          startAdminRealtimeListeners();
+        }
+      } else {
+        if (unsubscribeUsers) { unsubscribeUsers(); unsubscribeUsers = null; }
+        if (unsubscribeInvites) { unsubscribeInvites(); unsubscribeInvites = null; }
+        authBtn.innerHTML = `
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"/>
+          </svg>
+          <span>Sign In</span>`;
+        authBtn.className = "px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-95 transition text-xs sm:text-sm font-semibold text-white shadow-md shadow-indigo-600/25 flex items-center gap-1.5";
+        applyRoleUI("STUDENT", null);
+        setSyncStatus("warn", "Guest mode — progress saved locally. Sign in to sync.");
+        if (!document.getElementById("view-admin").classList.contains("hidden")) {
+          switchTab("dashboard");
+        }
+      }
+    });
+
+    window.switchTab = function(tabName) {
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
+      const target = document.getElementById("view-" + tabName);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add("bg-indigo-600", "text-white", "shadow");
+          btn.classList.remove("text-slate-500", "dark:text-slate-400");
+        } else {
+          btn.classList.remove("bg-indigo-600", "text-white", "shadow");
+          btn.classList.add("text-slate-500", "dark:text-slate-400");
+        }
+      });
+
+      if (tabName === "admin") refreshAdminNow();
+    };
+
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function updateDashboardUI() {
+      document.getElementById("stat-xp").textContent = state.xp;
+      document.getElementById("stat-streak").textContent = `${state.streak}🔥`;
+      document.getElementById("stat-completed").textContent = `${state.completedLessons.length}/${LESSONS.length}`;
+      const pct = Math.round((state.completedLessons.length / LESSONS.length) * 100);
+      document.getElementById("progress-pct").textContent = `${pct}\%`; document.getElementById("progress-bar").style.width = `${pct}%`;
+
+      const unitsEl = document.getElementById("dashboard-units");
+      unitsEl.innerHTML = LESSONS.map(l => {
+        const done = state.completedLessons.includes(l.id);
+        return `
+          <button onclick="switchTab('lessons')" class="text-left rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/80 border ${done ? 'border-emerald-500/40' : 'border-slate-200 dark:border-slate-800'} p-4 transition flex items-start gap-3">
+            <div class="text-2xl">${l.emoji}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">${l.level}</span>${done ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-300">Done ✓</span>' : ''}
+              </div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white mt-0.5 truncate">${l.title}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${l.summary}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderLessons() {
+      const container = document.getElementById("lessons-list");
+      container.innerHTML = LESSONS.map(l => {
+        const done = state.completedLessons.includes(l.id);
+        return `
+          <article class="rounded-3xl bg-white dark:bg-slate-900 border ${done ? 'border-emerald-500/40' : 'border-slate-200 dark:border-slate-800'} p-5 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-2xl">${l.emoji}</div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">${l.level}</span>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${l.title}</h3>
+                </div>
+              </div>
+              ${done ? '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30">Completed ✓</span>' : ''}
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center font-bold text-indigo-600 dark:text-indigo-300 math-eq text-sm sm:text-base">
+              ${l.formula}
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              ${l.steps.map((s, i) => `<li class="flex gap-2.5"><span class="font-bold text-indigo-600 dark:text-indigo-400 shrink-0">${i + 1}.</span><span>${s}</span></li>`).join("")}
+            </ul>
+            <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-700 dark:text-indigo-200 math-eq">
+              <span class="font-sans font-bold text-indigo-600 dark:text-indigo-300 mr-1">Example:</span> ${l.example}
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="toggleLessonComplete('${l.id}')" class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition ${done ? 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300' : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/20'}">
+                ${done ? 'Completed ✓ (Undo)' : 'Mark Complete (+50 XP)'}
+              </button>
+              <button onclick="practiceTopic('${l.id}')" class="py-2.5 px-4 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 text-xs sm:text-sm font-semibold transition">
+                Practice Quiz →
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.toggleLessonComplete = async function(id) {
+      const idx = state.completedLessons.indexOf(id);
+      if (idx === -1) {
+        state.completedLessons.push(id);
+        state.xp += 50;
+        showToast("Lesson completed! +50 XP 🎉", "success");
+      } else {
+        state.completedLessons.splice(idx, 1);
+        state.xp = Math.max(0, state.xp - 50);
+      }
+      renderLessons();
+      await saveProgress();
+    };
+
+    window.practiceTopic = function(topicId) {
+      const filter = document.getElementById("quiz-topic-filter");
+      filter.value = topicId;
+      applyQuizFilter();
+      switchTab("quiz");
+    };
+
+    function applyQuizFilter() {
+      const val = document.getElementById("quiz-topic-filter").value;
+      currentQuizPool = val === "all" ? [...QUIZ_BANK] : QUIZ_BANK.filter(q => q.topic === val);
+      quizIndex = 0;
+      renderQuizQuestion();
+    }
+    document.getElementById("quiz-topic-filter").addEventListener("change", applyQuizFilter);
+
+    function renderQuizQuestion() {
+      if (!currentQuizPool.length) return;
+      const item = currentQuizPool[quizIndex % currentQuizPool.length];
+      quizAnswered = false;
+
+      document.getElementById("quiz-topic-badge").textContent = item.label;
+      document.getElementById("quiz-counter").textContent = `Question ${(quizIndex \% currentQuizPool.length) + 1} of${currentQuizPool.length}`;
+      document.getElementById("quiz-question").textContent = item.q;
+      document.getElementById("quiz-equation").textContent = item.eq;
+      document.getElementById("quiz-score").textContent = state.quizScore;
+      document.getElementById("quiz-attempts").textContent = state.quizAttempts;
+      document.getElementById("quiz-feedback").classList.add("hidden");
+
+      const optsEl = document.getElementById("quiz-options");
+      optsEl.innerHTML = item.options.map((opt, idx) => `
+        <button data-opt="${idx}" class="quiz-opt-btn p-4 rounded-2xl bg-slate-100 dark:bg-slate-950 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 font-semibold text-sm sm:text-base math-eq transition active:scale-[0.98] text-center">
+          ${opt}
+        </button>
+      `).join("");
+
+      optsEl.querySelectorAll(".quiz-opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => handleQuizAnswer(Number(btn.dataset.opt), item));
+      });
+    }
+
+    async function handleQuizAnswer(selectedIdx, item) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      state.quizAttempts += 1;
+
+      const isCorrect = selectedIdx === item.answer;
+      const fb = document.getElementById("quiz-feedback");
+      document.querySelectorAll(".quiz-opt-btn").forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.answer) {
+          b.className = "quiz-opt-btn p-4 rounded-2xl bg-emerald-500/20 border-2 border-emerald-500 text-emerald-700 dark:text-emerald-200 font-bold text-sm sm:text-base math-eq text-center";
+        } else if (i === selectedIdx && !isCorrect) {
+          b.className = "quiz-opt-btn p-4 rounded-2xl bg-rose-500/20 border-2 border-rose-500 text-rose-700 dark:text-rose-200 font-bold text-sm sm:text-base math-eq text-center";
+        } else {
+          b.classList.add("opacity-40");
+        }
+      });
+
+      if (isCorrect) {
+        state.quizScore += 1;
+        state.xp += 20;
+        fb.className = "rounded-2xl p-4 text-xs sm:text-sm border bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500/40 text-emerald-800 dark:text-emerald-200";
+        fb.innerHTML = `<strong>Correct! +20 XP 🔥</strong><div class="mt-1">${item.explain}</div>`;
+      } else {
+        fb.className = "rounded-2xl p-4 text-xs sm:text-sm border bg-rose-50 dark:bg-rose-950/60 border-rose-500/40 text-rose-800 dark:text-rose-200";
+        fb.innerHTML = `<strong>Not quite.</strong><div class="mt-1">${item.explain}</div>`;
+      }
+
+      document.getElementById("quiz-score").textContent = state.quizScore;
+      document.getElementById("quiz-attempts").textContent = state.quizAttempts;
+      await saveProgress();
+    }
+
+    document.getElementById("quiz-next-btn").addEventListener("click", () => {
+      quizIndex += 1;
+      renderQuizQuestion();
+    });
+
+    const aiMessagesEl = document.getElementById("ai-messages");
+    const aiForm = document.getElementById("ai-chat-form");
+    const aiInput = document.getElementById("ai-input");
+    const aiSendBtn = document.getElementById("ai-send-btn");
+    const aiGalleryInput = document.getElementById("ai-gallery-input");
+    const aiCameraInput = document.getElementById("ai-camera-input");
+    const aiPreviewBar = document.getElementById("ai-image-preview-bar");
+    const aiPreviewImg = document.getElementById("ai-image-preview");
+    const aiImageName = document.getElementById("ai-image-name");
+
+    let aiHistory = [];
+    let selectedImage = null;
+
+    function resetAiChat() {
+      aiHistory = [
+        {
+          role: "assistant",
+          text: "Hi! I'm your **Algebra 1 AI Tutor**. Ask me any question about linear equations, slope, systems, factoring, or quadratics — or tap **📷 / 🖼️** to upload a photo of a math problem and I'll walk you through it step by step!"
+        }
+      ];
+      renderAiMessages();
+    }
+
+    function formatAiText(text) {
+      return escapeHtml(text)
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 math-eq text-[12px]">$1</code>')
+        .replace(/\n/g, "<br>");
+    }
+
+    function renderAiMessages(isLoading = false) {
+      let html = aiHistory.map(m => {
+        const isUser = m.role === "user";
+        return `
+          <div class="flex ${isUser ? "justify-end" : "justify-start"} animate-fade-in">
+            <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+              isUser
+                ? "bg-indigo-600 text-white rounded-br-sm"
+                : "bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-bl-sm"
+            }">
+              ${m.imageDataUrl ? `<img src="${m.imageDataUrl}" alt="Uploaded math problem" class="rounded-xl max-h-48 mb-2 border border-white/20" />` : ""}
+              <div>${formatAiText(m.text)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (isLoading) {
+        html += `
+          <div class="flex justify-start animate-fade-in">
+            <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl rounded-bl-sm px-4 py-3 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-500 typing-dot"></span>
+              <span class="w-2 h-2 rounded-full bg-indigo-500 typing-dot"></span>
+              <span class="w-2 h-2 rounded-full bg-indigo-500 typing-dot"></span>
+            </div>
+          </div>
+        `;
+      }
+
+      aiMessagesEl.innerHTML = html;
+      aiMessagesEl.scrollTop = aiMessagesEl.scrollHeight;
+    }
+
+    function handleImageFile(file) {
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Please select a valid image file.", "warn");
+        return;
+      }
+      if (file.size > 6 * 1024 * 1024) {
+        showToast("Image must be under 6 MB.", "warn");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        const base64 = dataUrl.split(",")[1];
+        selectedImage = { base64, mimeType: file.type, dataUrl, name: file.name };
+        aiPreviewImg.src = dataUrl;
+        aiImageName.textContent = file.name;
+        aiPreviewBar.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById("ai-gallery-btn").addEventListener("click", () => aiGalleryInput.click());
+    document.getElementById("ai-camera-btn").addEventListener("click", () => aiCameraInput.click());
+    aiGalleryInput.addEventListener("change", (e) => handleImageFile(e.target.files[0]));
+    aiCameraInput.addEventListener("change", (e) => handleImageFile(e.target.files[0]));
+    document.getElementById("ai-remove-image-btn").addEventListener("click", () => {
+      selectedImage = null;
+      aiGalleryInput.value = "";
+      aiCameraInput.value = "";
+      aiPreviewBar.classList.add("hidden");
+    });
+
+    document.getElementById("ai-new-chat-btn").addEventListener("click", () => {
+      resetAiChat();
+      showToast("Started a new AI Tutor conversation.", "info");
+    });
+    document.getElementById("ai-clear-chat-btn").addEventListener("click", () => {
+      resetAiChat();
+      showToast("Conversation cleared.", "info");
+    });
+
+    document.querySelectorAll(".ai-prompt-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        aiInput.value = chip.textContent.trim();
+        aiForm.dispatchEvent(new Event("submit", { cancelable: true }));
+      });
+    });
+
+    aiForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = aiInput.value.trim();
+      if (!text && !selectedImage) return;
+
+      const userMsg = {
+        role: "user",
+        text: text || "Please analyze this math problem and explain how to solve it step by step.",
+        imageDataUrl: selectedImage ? selectedImage.dataUrl : null
+      };
+      const imagePayload = selectedImage ? { base64: selectedImage.base64, mimeType: selectedImage.mimeType } : null;
+
+      aiHistory.push(userMsg);
+      aiInput.value = "";
+      selectedImage = null;
+      aiGalleryInput.value = "";
+      aiCameraInput.value = "";
+      aiPreviewBar.classList.add("hidden");
+      aiSendBtn.disabled = true;
+      renderAiMessages(true);
+
+      try {
+        const res = await fetch("/.netlify/functions/ai-tutor", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: userMsg.text,
+            history: aiHistory.slice(-10).map(m => ({ role: m.role, text: m.text })),
+            image: imagePayload
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || `AI backend returned HTTP ${res.status}`);
+        }
+
+        aiHistory.push({
+          role: "assistant",
+          text: data.reply || "I couldn't generate a response. Please try again."
+        });
+      } catch (err) {
+        aiHistory.push({
+          role: "assistant",
+          text: `⚠️ **AI Tutor backend error:** ${err.message}\n\nMake sure **GEMINI_API_KEY** is set in your Netlify Environment Variables and the site is deployed with Netlify Functions enabled.`
+        });
+      } finally {
+        aiSendBtn.disabled = false;
+        renderAiMessages(false);
+      }
+    });
+
+    resetAiChat();
+
+    function renderUsersList(users) {
+      const listEl = document.getElementById("admin-users-list");
+      const countEl = document.getElementById("admin-user-count");
+      countEl.textContent = `${users.length} user${users.length === 1 ? "" : "s"}`;
+
+      if (!users.length) {
+        listEl.innerHTML = `<div class="p-4 text-xs text-slate-500 dark:text-slate-400 text-center">No users found in Firestore yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = users.map(u => {
+        const email = (u.email || u.id || "").toLowerCase();
+        const role = email === OWNER_EMAIL.toLowerCase() ? "OWNER" : (u.role || "STUDENT");
+        const badgeClass = role === "OWNER"
+          ? "bg-amber-500/20 text-amber-600 dark:text-amber-300 border-amber-500/30"
+          : role === "ADMIN"
+          ? "bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 border-indigo-500/30"
+          : "bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700";
+        return `
+          <div class="p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-semibold text-slate-900 dark:text-white truncate">${escapeHtml(u.displayName || u.email || u.id)}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 font-mono truncate">${escapeHtml(u.email || "")} • ${escapeHtml(u.status || "active")}</div>
+            </div>
+            <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full border ${badgeClass}">${role}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderInvitesList(invites) {
+      const listEl = document.getElementById("admin-invites-list");
+      const countEl = document.getElementById("admin-invite-count");
+      countEl.textContent = `${invites.length} invite${invites.length === 1 ? "" : "s"}`;
+
+      if (!invites.length) {
+        listEl.innerHTML = `<div class="p-4 text-xs text-slate-500 dark:text-slate-400 text-center">No admin invitations yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = invites.map(inv => {
+        const statusColor = inv.status === "ACCEPTED"
+          ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-500/30"
+          : "bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/30";
+        return `
+          <div class="p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-semibold text-slate-900 dark:text-white truncate">${escapeHtml(inv.email)}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">Role: ${escapeHtml(inv.role || "ADMIN")} • ${escapeHtml(inv.status || "PENDING")}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusColor}">${escapeHtml(inv.status || "PENDING")}</span>
+              ${currentRole === "OWNER" ? `<button onclick="revokeInvite('${escapeHtml(inv.id)}')" class="text-[11px] font-semibold text-rose-500 hover:text-rose-400 px-2 py-1 rounded-lg hover:bg-rose-500/10">Revoke</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function startAdminRealtimeListeners() {
+      if (unsubscribeUsers) unsubscribeUsers();
+      if (unsubscribeInvites) unsubscribeInvites();
+
+      unsubscribeUsers = onSnapshot(collection(db, "users"), (snap) => {
+        const users = [];
+        snap.forEach(d => users.push({ id: d.id, ...d.data() }));
+        renderUsersList(users);
+      }, (err) => {
+        console.warn("Users listener error:", err.message);
+        document.getElementById("admin-users-list").innerHTML = `<div class="p-4 text-xs text-rose-500 text-center">Firestore rules blocked users list: ${escapeHtml(err.message)}</div>`;
+      });
+
+      unsubscribeInvites = onSnapshot(collection(db, "adminInvites"), (snap) => {
+        const invites = [];
+        snap.forEach(d => invites.push({ id: d.id, ...d.data() }));
+        renderInvitesList(invites);
+      }, (err) => {
+        console.warn("Invites listener error:", err.message);
+        document.getElementById("admin-invites-list").innerHTML = `<div class="p-4 text-xs text-rose-500 text-center">Firestore rules blocked invites list: ${escapeHtml(err.message)}</div>`;
+      });
+    }
+
+    async function refreshAdminNow() {
+      if (currentRole !== "OWNER" && currentRole !== "ADMIN") return;
+      try {
+        const [uSnap, iSnap] = await Promise.all([
+          getDocs(collection(db, "users")),
+          getDocs(collection(db, "adminInvites"))
+        ]);
+        const users = [];
+        uSnap.forEach(d => users.push({ id: d.id, ...d.data() }));
+        const invites = [];
+        iSnap.forEach(d => invites.push({ id: d.id, ...d.data() }));
+        renderUsersList(users);
+        renderInvitesList(invites);
+      } catch (err) {
+        showToast("Cloud refresh failed: " + err.message, "error");
+      }
+    }
+
+    document.getElementById("refresh-users-btn").addEventListener("click", () => {
+      refreshAdminNow();
+      showToast("Refreshed from Cloud Firestore.", "success");
+    });
+
+    window.revokeInvite = async function(docId) {
+      if (currentRole !== "OWNER") return;
+      try {
+        await deleteDoc(doc(db, "adminInvites", docId));
+        showToast("Invitation revoked in Firestore.", "info");
+      } catch (err) {
+        showToast("Failed to revoke: " + err.message, "error");
+      }
+    };
+
+    document.getElementById("invite-admin-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (currentRole !== "OWNER") {
+        showToast("Only the OWNER can invite administrators.", "error");
+        return;
+      }
+      const input = document.getElementById("invite-email-input");
+      const btn = document.getElementById("invite-submit-btn");
+      const email = input.value.trim().toLowerCase();
+      if (!email) return;
+
+      btn.disabled = true;
+      btn.textContent = "Saving
